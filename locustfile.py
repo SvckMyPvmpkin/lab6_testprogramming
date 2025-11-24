@@ -13,8 +13,9 @@ class OpenBMCUser(HttpUser):
         self.client.get("/redfish/v1/Systems/system", name="OpenBMC: System Info")
 
     @task(1)
-    def get_redfish_root(self):
-        self.client.get("/redfish/v1/", name="OpenBMC: Root")
+    def get_power_state(self):
+        response = self.client.get("/redfish/v1/Systems/system", name="OpenBMC: PowerState")
+
 
 class PublicAPIUser(HttpUser):
     wait_time = between(1, 2)
